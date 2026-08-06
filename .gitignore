@@ -1,0 +1,16 @@
+# built binary — build it yourself with `go build -o workqueue-lab .`
+workqueue-lab
+
+# logs / scratch
+*.log
+
+# macOS
+.DS_Store
+
+# SSH keys
+*.pem
+*.key
+id_ed25519
+id_ed25519.pub
+id_rsa
+id_rsa.pub
