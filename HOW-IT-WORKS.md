@@ -34,18 +34,8 @@ Inside client-go's `workqueue.Type` there is no cleverness, just this:
 
 A key's life as a state machine:
 
-```mermaid
-stateDiagram-v2
-    [*] --> Absent
-    Absent --> Waiting : Add()\n(enters FIFO)
-    Waiting --> Waiting : Add() → no-op\n[DEDUP]
-    Waiting --> Processing : worker Get()
-    Processing --> Processing : Add() → marks dirty,\nno FIFO push\n[REQUEUE-WHILE-PROCESSING]
-    Processing --> Absent : Done()\n(nobody re-added it)
-    Processing --> Waiting : Done()\n(was re-added → re-pushed ONCE)
-    Processing --> Backoff : failure → AddRateLimited()\n[RATELIMIT]
-    Backoff --> Waiting : timer fires → Add()
-```
+<img width="1662" height="1266" alt="image" src="https://github.com/user-attachments/assets/eb787ebe-a205-4cd5-8d3c-db3961f2ba63" />
+
 
 The states are just set memberships:
 
